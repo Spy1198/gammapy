@@ -149,10 +149,12 @@ class PhaseBackgroundMaker(Maker):
         if isinstance(intervals, tuple):
             intervals = [intervals]
 
+        checked = []
         for phase_interval in intervals:
             if phase_interval[0] % 1 > phase_interval[1] % 1:
-                intervals.remove(phase_interval)
-                intervals.append((phase_interval[0] % 1, 1))
+                checked.append((phase_interval[0] % 1, 1))
                 if phase_interval[1] % 1 != 0:
-                    intervals.append((0, phase_interval[1] % 1))
-        return intervals
+                    checked.append((0, phase_interval[1] % 1))
+            else:
+                checked.append(phase_interval)
+        return checked
